@@ -1,0 +1,6 @@
+To take the required screenshot: 
+1) Ensure `npm run build:css` is already run (it was).
+2) Open `index.html` in a browser (e.g., double-click index.html).
+3) Verify styles and the dark-mode toggle behavior (toggle should activate .dark-based styles).
+4) Take a screenshot of the rendered page.
+

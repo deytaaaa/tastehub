@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TasteHub — Recipe Detail</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./assets/css/output.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+
+  <body class="min-h-full bg-[#FAFAF9] text-[#1C1917] dark:bg-[#1C1917] dark:text-[#FAFAF9]">
+    <div id="navbar-placeholder"></div>
+
+    <main class="pt-28 pb-16">
+      <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">
+          Home > Recipes > Dinner > Spaghetti Carbonara
+        </div>
+
+        <div class="mt-5">
+          <img
+            src="./assets/images/recipes/carbonara.jpg"
+            alt="Spaghetti Carbonara"
+            class="w-full max-h-[500px] object-cover rounded-3xl border border-white/10"
+          />
+        </div>
+
+        <div class="mt-6 flex flex-col lg:flex-row gap-6">
+          <div class="flex-1">
+            <h1 class="font-['Playfair_Display'] text-4xl font-bold">Spaghetti Carbonara</h1>
+            <div class="mt-2 text-[#78716C] dark:text-[#A8A29E]">
+              ⭐ 4.9 <span class="mx-1">(234 reviews)</span> | Saved by <span class="font-semibold text-[#1C1917] dark:text-[#FAFAF9]">1.2k</span> people
+            </div>
+
+            <div class="mt-6 glass-card rounded-3xl p-5">
+              <div class="flex items-start gap-4">
+                <img src="./assets/images/chefs/chef-2.jpg" alt="Marco Bellini" class="h-14 w-14 rounded-full object-cover" />
+                <div class="flex-1">
+                  <div class="font-semibold text-lg">Marco Bellini</div>
+                  <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">Italian Cuisine</div>
+                </div>
+                <button class="rounded-full border border-orange-500/30 bg-orange-500/10 px-5 py-2 font-semibold text-orange-600">Follow</button>
+              </div>
+
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                  <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">⏱ Prep</div>
+                  <div class="font-semibold">10 min</div>
+                </div>
+                <div>
+                  <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">🔥 Cook</div>
+                  <div class="font-semibold">15 min</div>
+                </div>
+                <div>
+                  <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">⏰ Total</div>
+                  <div class="font-semibold">25 min</div>
+                </div>
+                <div>
+                  <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">👤 Servings</div>
+                  <div class="font-semibold">2</div>
+                </div>
+                <div>
+                  <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">📊 Difficulty</div>
+                  <div class="font-semibold">Medium</div>
+                </div>
+                <div class="sm:col-span-1 lg:col-span-2">
+                  <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">🌍 Cuisine</div>
+                  <div class="font-semibold">Italian</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="mt-8 glass-card rounded-3xl p-5">
+          <div class="flex flex-wrap gap-3 border-b border-white/15 pb-4" data-tabs>
+            <button data-tab-button="ingredients" class="px-4 py-2 rounded-full border border-transparent bg-orange-500/10 text-orange-500 font-semibold active">Ingredients</button>
+            <button data-tab-button="instructions" class="px-4 py-2 rounded-full border border-transparent bg-transparent text-[#78716C] dark:text-[#A8A29E] font-semibold">Instructions</button>
+            <button data-tab-button="nutrition" class="px-4 py-2 rounded-full border border-transparent bg-transparent text-[#78716C] dark:text-[#A8A29E] font-semibold">Nutrition</button>
+            <button data-tab-button="reviews" class="px-4 py-2 rounded-full border border-transparent bg-transparent text-[#78716C] dark:text-[#A8A29E] font-semibold">Reviews</button>
+          </div>
+
+          <div class="mt-6" >
+            <div data-tab-panel="ingredients">
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-start gap-2"><span class="text-orange-500">•</span> 200g spaghetti</li>
+                <li class="flex items-start gap-2"><span class="text-orange-500">•</span> 100g pancetta or guanciale</li>
+                <li class="flex items-start gap-2"><span class="text-orange-500">•</span> 2 large eggs + 2 egg yolks</li>
+                <li class="flex items-start gap-2"><span class="text-orange-500">•</span> 60g Pecorino Romano, grated</li>
+                <li class="flex items-start gap-2"><span class="text-orange-500">•</span> Black pepper to taste</li>
+                <li class="flex items-start gap-2"><span class="text-orange-500">•</span> Salt for pasta water</li>
+              </ul>
+            </div>
+
+            <div data-tab-panel="instructions" class="hidden">
+              <ol class="space-y-3 text-sm">
+                <li><span class="font-semibold text-orange-500">Step 1:</span> Boil salted water and cook spaghetti until al dente.</li>
+                <li><span class="font-semibold text-orange-500">Step 2:</span> Fry pancetta until crisp. Remove from heat.</li>
+                <li><span class="font-semibold text-orange-500">Step 3:</span> Whisk eggs, yolks, and cheese together.</li>
+                <li><span class="font-semibold text-orange-500">Step 4:</span> Toss pasta with pancetta and quickly mix in egg-cheese mixture off heat.</li>
+              </ol>
+            </div>
+
+            <div data-tab-panel="nutrition" class="hidden">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="glass-card rounded-2xl p-4">
+                  <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">Per serving</div>
+                  <div class="text-2xl font-bold mt-1">520 cal</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4">
+                  <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">Macros</div>
+                  <div class="mt-2 text-sm">28g protein • 62g carbs • 18g fat</div>
+                </div>
+              </div>
+            </div>
+
+            <div data-tab-panel="reviews" class="hidden">
+              <div class="space-y-4">
+                <div class="glass-card rounded-2xl p-4">
+                  <div class="flex items-center gap-3">
+                    <img src="./assets/images/chefs/chef-1.jpg" alt="Reviewer" class="h-12 w-12 rounded-full object-cover" />
+                    <div class="flex-1">
+                      <div class="font-semibold">Alex P.</div>
+                      <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">Perfect texture</div>
+                    </div>
+                    <div class="text-orange-500 font-semibold">⭐ 5.0</div>
+                  </div>
+                  <p class="mt-3 text-sm text-[#78716C] dark:text-[#A8A29E]">The sauce turned out creamy and never scrambled. Will make again!</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4">
+                  <div class="flex items-center gap-3">
+                    <img src="./assets/images/chefs/chef-3.jpg" alt="Reviewer" class="h-12 w-12 rounded-full object-cover" />
+                    <div class="flex-1">
+                      <div class="font-semibold">Priya S.</div>
+                      <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">So flavorful</div>
+                    </div>
+                    <div class="text-orange-500 font-semibold">⭐ 4.8</div>
+                  </div>
+                  <p class="mt-3 text-sm text-[#78716C] dark:text-[#A8A29E]">Loved the balance of cheese and pancetta. Easy steps.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Related -->
+        <div class="mt-10">
+          <div class="flex items-end justify-between">
+            <div>
+              <h2 class="font-['Playfair_Display'] text-2xl font-bold">You Might Also Like</h2>
+              <p class="text-[#78716C] dark:text-[#A8A29E] mt-1">Related Recipes</p>
+            </div>
+          </div>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <a href="./recipe-detail.html?slug=adobo" class="glass-card rounded-2xl overflow-hidden border border-white/15 hover:scale-105 transition-all">
+              <img src="./assets/images/recipes/adobo.jpg" alt="Adobo" class="h-36 w-full object-cover" />
+              <div class="p-4">
+                <div class="font-semibold">Chicken Adobo</div>
+                <div class="text-sm text-[#78716C] dark:text-[#A8A29E] mt-1">⭐ 4.8</div>
+              </div>
+            </a>
+            <a href="./recipe-detail.html?slug=tacos" class="glass-card rounded-2xl overflow-hidden border border-white/15 hover:scale-105 transition-all">
+              <img src="./assets/images/recipes/tacos.jpg" alt="Tacos" class="h-36 w-full object-cover" />
+              <div class="p-4">
+                <div class="font-semibold">Beef Tacos</div>
+                <div class="text-sm text-[#78716C] dark:text-[#A8A29E] mt-1">⭐ 4.7</div>
+              </div>
+            </a>
+            <a href="./recipe-detail.html?slug=chocolate-cake" class="glass-card rounded-2xl overflow-hidden border border-white/15 hover:scale-105 transition-all">
+              <img src="./assets/images/recipes/chocolate-cake.jpg" alt="Cake" class="h-36 w-full object-cover" />
+              <div class="p-4">
+                <div class="font-semibold">Chocolate Lava Cake</div>
+                <div class="text-sm text-[#78716C] dark:text-[#A8A29E] mt-1">⭐ 4.9</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div data-include="components/footer.html"></div>
+
+    <script>
+      (async () => {
+        const includeEls = document.querySelectorAll('[data-include]');
+        for (const el of includeEls) {
+          const path = el.getAttribute('data-include');
+          try {
+            const res = await fetch(path);
+            el.innerHTML = await res.text();
+          } catch (e) {}
+        }
+      })();
+    </script>
+
+    <script src="./assets/js/main.js" defer></script>
+  </body>
+</html>
+

@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TasteHub — Discover & Share Recipes</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind Output -->
+    <link rel="stylesheet" href="./assets/css/output.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+
+  <body class="min-h-full bg-[#FAFAF9] text-[#1C1917] dark:bg-[#1C1917] dark:text-[#FAFAF9] home-page">
+    <!-- Navbar -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- Hero -->
+    <header id="hero-section" class="relative overflow-hidden">
+      <div
+        class="absolute inset-0 bg-[url('../images/hero-bg.png')] bg-cover bg-center"
+        aria-hidden="true"
+      ></div>
+
+    <!-- Optional: hard fallback to verify path (uncomment if needed) -->
+    <!-- <div class="absolute inset-0" style="background-image:url('../images/hero-bg.png');background-size:cover;background-position:center;"></div> -->
+      <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-center text-center pt-24 sm:pt-28 pb-14 sm:pb-16">
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-white/90 backdrop-blur"
+          >
+            🌍 Recipes from 50+ Countries
+          </span>
+
+          <h1 class="mt-6 font-['Playfair_Display'] text-4xl sm:text-5xl lg:text-6xl font-bold text-white">
+            Discover, Share, and Cook
+            <span class="block text-orange-200/90">Amazing Recipes</span>
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base sm:text-lg text-white/90">
+            Explore delicious recipes from around the world and share your own culinary creations.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a
+              href="./recipes.html"
+              class="inline-flex justify-center rounded-full bg-orange-500 px-6 py-3 font-semibold text-white shadow-orange-500/40 shadow-lg transition-all duration-300 hover:bg-orange-400"
+            >
+              Explore Recipes
+            </a>
+            <a
+              href="./contact.html"
+              class="inline-flex justify-center rounded-full border border-white/25 bg-white/10 px-6 py-3 font-semibold text-white backdrop-blur transition-all duration-300 hover:bg-white/15"
+            >
+              Share a Recipe
+            </a>
+          </div>
+
+          <div class="mt-10 w-full max-w-3xl">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="glass-card rounded-2xl p-4 text-white">
+                <div class="text-2xl font-bold">1,200+</div>
+                <div class="text-sm text-white/80">Recipes</div>
+              </div>
+              <div class="glass-card rounded-2xl p-4 text-white">
+                <div class="text-2xl font-bold">300+</div>
+                <div class="text-sm text-white/80">Chefs</div>
+              </div>
+              <div class="glass-card rounded-2xl p-4 text-white">
+                <div class="text-2xl font-bold">50K+</div>
+                <div class="text-sm text-white/80">Home Cooks</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search & Filter -->
+    <section class="relative -mt-8">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="glass-card rounded-3xl border border-white/15 bg-white/10 backdrop-blur px-4 sm:px-6 py-5">
+          <div class="flex flex-col lg:flex-row gap-4 lg:items-center">
+            <div class="flex-1">
+              <div class="flex items-center gap-3">
+                <span class="text-xl">🔍</span>
+                <input
+                  id="home-search"
+                  type="text"
+                  class="w-full bg-transparent text-[#1C1917] dark:text-[#FAFAF9] placeholder:text-[#78716C] dark:placeholder:text-[#A8A29E] outline-none"
+                  placeholder="Search recipes, ingredients, or chefs..."
+                />
+              </div>
+            </div>
+
+            <div class="flex gap-2 flex-wrap justify-start lg:justify-end">
+              <button class="filter-pill active" data-filter="All">All</button>
+              <button class="filter-pill" data-filter="Breakfast">Breakfast</button>
+              <button class="filter-pill" data-filter="Lunch">Lunch</button>
+              <button class="filter-pill" data-filter="Dinner">Dinner</button>
+              <button class="filter-pill" data-filter="Desserts">Desserts</button>
+              <button class="filter-pill" data-filter="Snacks">Snacks</button>
+              <button class="filter-pill" data-filter="Healthy">Healthy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex items-end justify-between gap-4 flex-wrap">
+        <div>
+          <h2 class="font-['Playfair_Display'] text-3xl font-bold">Featured Recipes</h2>
+          <p class="text-[#78716C] dark:text-[#A8A29E] mt-1">Hand-picked favorites from our community</p>
+        </div>
+      </div>
+
+      <div id="featured-grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Recipe cards -->
+        <a class="recipe-card" href="./recipe-detail.html?slug=carbonara" data-title="Spaghetti Carbonara" data-category="Dinner">
+          <article class="group glass-card overflow-hidden rounded-2xl transition-all duration-300 hover:scale-105">
+            <div class="relative">
+              <img src="./assets/images/recipes/carbonara.jpg" alt="Spaghetti Carbonara" class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Dinner</span>
+              <span class="absolute right-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Medium</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold">Spaghetti Carbonara</h3>
+              <p class="mt-1 text-sm text-[#78716C] dark:text-[#A8A29E] line-clamp-1">Creamy, savory, and totally satisfying.</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img src="./assets/images/chefs/chef-2.jpg" alt="Marco Bellini" class="h-10 w-10 rounded-full object-cover" />
+                <div>
+                  <div class="text-sm font-semibold">Marco Bellini</div>
+                </div>
+              </div>
+              <div class="mt-3 grid grid-cols-3 gap-2 text-xs text-[#78716C] dark:text-[#A8A29E]">
+                <div class="inline-flex items-center gap-1">⏱ <span class="font-medium text-[#1C1917] dark:text-[#FAFAF9]">25</span> min</div>
+                <div class="inline-flex items-center gap-1">👤 <span class="font-medium text-[#1C1917] dark:text-[#FAFAF9]">2</span> servings</div>
+                <div class="inline-flex items-center gap-1">⭐ <span class="font-medium text-[#1C1917] dark:text-[#FAFAF9]">4.9</span></div>
+              </div>
+              <div class="mt-4">
+                <span class="inline-flex items-center gap-2 text-orange-500 font-semibold">View Recipe →</span>
+              </div>
+            </div>
+          </article>
+        </a>
+
+        <a class="recipe-card" href="./recipe-detail.html?slug=adobo" data-title="Chicken Adobo" data-category="Dinner">
+          <article class="group glass-card overflow-hidden rounded-2xl transition-all duration-300 hover:scale-105">
+            <div class="relative">
+              <img src="./assets/images/recipes/adobo.jpg" alt="Chicken Adobo" class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Dinner</span>
+              <span class="absolute right-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Easy</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold">Chicken Adobo</h3>
+              <p class="mt-1 text-sm text-[#78716C] dark:text-[#A8A29E] line-clamp-1">Tangy, garlicky, and comforting.</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img src="./assets/images/chefs/chef-1.jpg" alt="Maria Santos" class="h-10 w-10 rounded-full object-cover" />
+                <div>
+                  <div class="text-sm font-semibold">Maria Santos</div>
+                </div>
+              </div>
+              <div class="mt-3 grid grid-cols-3 gap-2 text-xs text-[#78716C] dark:text-[#A8A29E]">
+                <div class="inline-flex items-center gap-1">⏱ <span class="font-medium text-[#1C1917] dark:text-[#FAFAF9]">45</span> min</div>
+                <div class="inline-flex items-center gap-1">👤 <span class="font-medium text-[#1C1917] dark:text-[#FAFAF9]">2</span> servings</div>
+                <div class="inline-flex items-center gap-1">⭐ <span class="font-medium text-[#1C1917] dark:text-[#FAFAF9]">4.8</span></div>
+              </div>
+              <div class="mt-4">
+                <span class="inline-flex items-center gap-2 text-orange-500 font-semibold">View Recipe →</span>
+              </div>
+            </div>
+          </article>
+        </a>
+
+        <a class="recipe-card" href="./recipe-detail.html?slug=tacos" data-title="Beef Tacos" data-category="Lunch">
+          <article class="group glass-card overflow-hidden rounded-2xl transition-all duration-300 hover:scale-105">
+            <div class="relative">
+              <img src="./assets/images/recipes/tacos.jpg" alt="Beef Tacos" class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Lunch</span>
+              <span class="absolute right-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Easy</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold">Beef Tacos</h3>
+              <p class="mt-1 text-sm text-[#78716C] dark:text-[#A8A29E] line-clamp-1">Crispy shells with bold flavors.</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img src="./assets/images/chefs/chef-3.jpg" alt="Sarah Kim" class="h-10 w-10 rounded-full object-cover" />
+                <div>
+                  <div class="text-sm font-semibold">Sarah Kim</div>
+                </div>
+              </div>
+              <div class="mt-3 grid grid-cols-3 gap-2 text-xs text-[#78716C] dark:text-[#A8A29E]">
+                <div class="inline-flex items-center gap-1">⏱ <span class="font-medium text-[#1C1917] dark:text-[#FAFAF9]">30</span> min</div>
+                <div class="inline-flex items-center gap-1">👤 <span class="font-medium text-[#1C1917] dark:text-[#FAFAF9]">2</span> servings</div>
+                <div class="inline-flex items-center gap-1">⭐ <span class="font-medium text-[#1C1917] dark:text-[#FAFAF9]">4.7</span></div>
+              </div>
+              <div class="mt-4">
+                <span class="inline-flex items-center gap-2 text-orange-500 font-semibold">View Recipe →</span>
+              </div>
+            </div>
+          </article>
+        </a>
+
+        <a class="recipe-card" href="./recipe-detail.html?slug=chocolate-cake" data-title="Chocolate Lava Cake" data-category="Desserts">
+          <article class="group glass-card overflow-hidden rounded-2xl transition-all duration-300 hover:scale-105">
+            <div class="relative">
+              <img src="./assets/images/recipes/chocolate-cake.jpg" alt="Chocolate Lava Cake" class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Desserts</span>
+              <span class="absolute right-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Hard</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold">Chocolate Lava Cake</h3>
+              <p class="mt-1 text-sm text-[#78716C] dark:text-[#A8A29E] line-clamp-1">Molten center, rich cocoa aroma.</p>
+              <div class="mt-3 flex items-center gap-3">
+                <img src="./assets/images/chefs/chef-2.jpg" alt="Marco Bellini" class="h-10 w-10 rounded-full object-cover" />
+                <div>
+                  <div class="text-sm font-semibold">Marco Bellini</div>
+                </div>
+              </div>
+              <div class="mt-3 grid grid-cols-3 gap-2 text-xs text-[#78716C] dark:text-[#A8A29E]">
+                <div class="inline-flex items-center gap-1">⏱ <span class="font-medium text-[#1C1917] dark:text-[#FAFAF9]">20</span> min</div>
+                <div class="inline-flex items-center gap-1">👤 <span class="font-medium text-[#1C1917] dark:text-[#FAFAF9]">2</span> servings</div>
+                <div class="inline-flex items-center gap-1">⭐ <span class="font-medium text-[#1C1917] dark:text-[#FAFAF9]">4.9</span></div>
+              </div>
+              <div class="mt-4">
+                <span class="inline-flex items-center gap-2 text-orange-500 font-semibold">View Recipe →</span>
+              </div>
+            </div>
+          </article>
+        </a>
+      </div>
+    </section>
+
+    <!-- Category cards -->
+    <section class="bg-transparent">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+        <div>
+          <h2 class="font-['Playfair_Display'] text-3xl font-bold">What Are You Craving?</h2>
+          <p class="text-[#78716C] dark:text-[#A8A29E] mt-1">Choose a mood, discover a recipe.</p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Simple 6 categories -->
+          <a href="./categories.html" class="group glass-card overflow-hidden rounded-2xl border border-white/15 transition-all duration-300 hover:scale-105 hover:border-orange-500">
+            <div class="relative">
+              <img src="./assets/images/recipes/carbonara.jpg" alt="Breakfast" class="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5">
+                <div class="flex items-center gap-2 text-white font-semibold"><span>🍳</span> Breakfast</div>
+                <div class="mt-1 text-white/85 text-sm">48 Recipes</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="./categories.html" class="group glass-card overflow-hidden rounded-2xl border border-white/15 transition-all duration-300 hover:scale-105 hover:border-orange-500">
+            <div class="relative">
+              <img src="./assets/images/recipes/tacos.jpg" alt="Lunch" class="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5">
+                <div class="flex items-center gap-2 text-white font-semibold"><span>🥗</span> Lunch</div>
+                <div class="mt-1 text-white/85 text-sm">62 Recipes</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="./categories.html" class="group glass-card overflow-hidden rounded-2xl border border-white/15 transition-all duration-300 hover:scale-105 hover:border-orange-500">
+            <div class="relative">
+              <img src="./assets/images/recipes/adobo.jpg" alt="Dinner" class="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5">
+                <div class="flex items-center gap-2 text-white font-semibold"><span>🍽️</span> Dinner</div>
+                <div class="mt-1 text-white/85 text-sm">95 Recipes</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="./categories.html" class="group glass-card overflow-hidden rounded-2xl border border-white/15 transition-all duration-300 hover:scale-105 hover:border-orange-500">
+            <div class="relative">
+              <img src="./assets/images/recipes/chocolate-cake.jpg" alt="Desserts" class="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5">
+                <div class="flex items-center gap-2 text-white font-semibold"><span>🍰</span> Desserts</div>
+                <div class="mt-1 text-white/85 text-sm">54 Recipes</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="./categories.html" class="group glass-card overflow-hidden rounded-2xl border border-white/15 transition-all duration-300 hover:scale-105 hover:border-orange-500">
+            <div class="relative">
+              <img src="./assets/images/recipes/tacos.jpg" alt="Snacks" class="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5">
+                <div class="flex items-center gap-2 text-white font-semibold"><span>🥨</span> Snacks</div>
+                <div class="mt-1 text-white/85 text-sm">37 Recipes</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="./categories.html" class="group glass-card overflow-hidden rounded-2xl border border-white/15 transition-all duration-300 hover:scale-105 hover:border-orange-500">
+            <div class="relative">
+              <img src="./assets/images/recipes/adobo.jpg" alt="Healthy Meals" class="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5">
+                <div class="flex items-center gap-2 text-white font-semibold"><span class="text-[#22C55E]">🥦</span> Healthy Meals</div>
+                <div class="mt-1 text-white/85 text-sm">41 Recipes</div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chefs -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <h2 class="font-['Playfair_Display'] text-3xl font-bold">Meet Our Top Chefs</h2>
+      <p class="text-[#78716C] dark:text-[#A8A29E] mt-1">Talented chefs from around the world.</p>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center gap-4">
+            <img src="./assets/images/chefs/chef-1.jpg" class="h-16 w-16 rounded-full object-cover" alt="Maria Santos" />
+            <div>
+              <div class="font-semibold">Maria Santos</div>
+              <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">Filipino Cuisine</div>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="text-sm"><span class="font-semibold">38</span> recipes</div>
+            <div class="text-orange-500 font-semibold">⭐ 4.9</div>
+          </div>
+          <button class="mt-4 w-full rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-2 font-semibold text-orange-500">Follow</button>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center gap-4">
+            <img src="./assets/images/chefs/chef-2.jpg" class="h-16 w-16 rounded-full object-cover" alt="Marco Bellini" />
+            <div>
+              <div class="font-semibold">Marco Bellini</div>
+              <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">Italian Cuisine</div>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="text-sm"><span class="font-semibold">52</span> recipes</div>
+            <div class="text-orange-500 font-semibold">⭐ 4.8</div>
+          </div>
+          <button class="mt-4 w-full rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-2 font-semibold text-orange-500">Follow</button>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center gap-4">
+            <img src="./assets/images/chefs/chef-3.jpg" class="h-16 w-16 rounded-full object-cover" alt="Sarah Kim" />
+            <div>
+              <div class="font-semibold">Sarah Kim</div>
+              <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">Fusion & Asian</div>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="text-sm"><span class="font-semibold">29</span> recipes</div>
+            <div class="text-orange-500 font-semibold">⭐ 4.7</div>
+          </div>
+          <button class="mt-4 w-full rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-2 font-semibold text-orange-500">Follow</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="bg-transparent border-t border-[#E7E5E4] dark:border-[#44403C]">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="font-['Playfair_Display'] text-3xl font-bold">How It Works</h2>
+        <p class="text-[#78716C] dark:text-[#A8A29E] mt-1">From discovery to sharing in three simple steps.</p>
+
+        <div class="mt-10 relative">
+          <div class="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-orange-500/40"></div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-card rounded-2xl p-6">
+              <div class="text-3xl">🔎</div>
+              <div class="mt-3 font-semibold text-lg">Browse Recipes</div>
+              <p class="mt-2 text-sm text-[#78716C] dark:text-[#A8A29E]">Search thousands of recipes by ingredient, cuisine, or chef.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+              <div class="text-3xl">⭐</div>
+              <div class="mt-3 font-semibold text-lg">Save Favorites</div>
+              <p class="mt-2 text-sm text-[#78716C] dark:text-[#A8A29E]">Bookmark your favorite dishes to your personal collection.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+              <div class="text-3xl">📤</div>
+              <div class="mt-3 font-semibold text-lg">Share Your Own</div>
+              <p class="mt-2 text-sm text-[#78716C] dark:text-[#A8A29E]">Upload your recipe and inspire the community.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <h2 class="font-['Playfair_Display'] text-3xl font-bold">What Our Community Says</h2>
+      <div class="mt-8">
+        <div class="relative">
+          <div id="testimonial-viewport" class="overflow-hidden">
+            <div id="testimonial-track" class="flex transition-transform duration-500 ease-in-out">
+              <div class="w-full shrink-0">
+                <div class="glass-card rounded-2xl p-7">
+                  <div class="flex items-center gap-4">
+                    <img src="./assets/images/chefs/chef-1.jpg" class="h-14 w-14 rounded-full object-cover" alt="Ana" />
+                    <div>
+                      <div class="font-semibold">Ana R.</div>
+                      <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">Manila 🇵🇭</div>
+                    </div>
+                    <div class="ml-auto text-orange-500 font-semibold">⭐⭐⭐⭐⭐</div>
+                  </div>
+                  <p class="mt-4 text-[#1C1917] dark:text-[#FAFAF9]">“I found my favorite adobo recipe here. My whole family loves it now!”</p>
+                </div>
+              </div>
+              <div class="w-full shrink-0">
+                <div class="glass-card rounded-2xl p-7">
+                  <div class="flex items-center gap-4">
+                    <img src="./assets/images/chefs/chef-2.jpg" class="h-14 w-14 rounded-full object-cover" alt="James" />
+                    <div>
+                      <div class="font-semibold">James T.</div>
+                      <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">London 🇬🇧</div>
+                    </div>
+                    <div class="ml-auto text-orange-500 font-semibold">⭐⭐⭐⭐⭐</div>
+                  </div>
+                  <p class="mt-4 text-[#1C1917] dark:text-[#FAFAF9]">“The website is so easy to use. I discover new recipes every single day.”</p>
+                </div>
+              </div>
+              <div class="w-full shrink-0">
+                <div class="glass-card rounded-2xl p-7">
+                  <div class="flex items-center gap-4">
+                    <img src="./assets/images/chefs/chef-3.jpg" class="h-14 w-14 rounded-full object-cover" alt="Chen" />
+                    <div>
+                      <div class="font-semibold">Chen L.</div>
+                      <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">Singapore 🇸🇬</div>
+                    </div>
+                    <div class="ml-auto text-orange-500 font-semibold">⭐⭐⭐⭐⭐</div>
+                  </div>
+                  <p class="mt-4 text-[#1C1917] dark:text-[#FAFAF9]">“I shared my grandmother's recipe here and got 500+ saves in one week!”</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-center gap-2">
+            <button class="dot" data-index="0" aria-label="Testimonial 1"></button>
+            <button class="dot" data-index="1" aria-label="Testimonial 2"></button>
+            <button class="dot" data-index="2" aria-label="Testimonial 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="rounded-3xl overflow-hidden bg-gradient-to-r from-orange-500 to-red-500">
+        <div class="p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-6">
+          <div class="flex-1 text-white">
+            <h3 class="text-3xl font-['Playfair_Display'] font-bold">Get Weekly Recipe Inspiration</h3>
+            <p class="mt-2 text-white/90">Join 50,000+ food lovers. No spam, just delicious recipes every Thursday.</p>
+          </div>
+          <form class="flex gap-3 w-full md:w-auto" onsubmit="event.preventDefault();">
+            <input
+              type="email"
+              class="w-full md:w-80 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-white placeholder:text-white/70 outline-none"
+              placeholder="Enter your email"
+              required
+            />
+            <button type="submit" class="rounded-full bg-white px-6 py-3 font-semibold text-orange-500 shadow-lg">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div data-include="components/footer.html"></div>
+
+    <!-- Components loader + JS -->
+    <script>
+      (async () => {
+        const includeEls = document.querySelectorAll('[data-include]');
+        for (const el of includeEls) {
+          const path = el.getAttribute('data-include');
+          try {
+            const res = await fetch(path);
+            el.innerHTML = await res.text();
+          } catch (e) {
+            // fallback: leave empty
+          }
+        }
+      })();
+    </script>
+
+    <script src="./assets/js/main.js" defer></script>
+    <script src="./assets/js/search.js" defer></script>
+    <script src="./assets/js/filter.js" defer></script>
+    <script src="./assets/js/slider.js" defer></script>
+  </body>
+</html>
+

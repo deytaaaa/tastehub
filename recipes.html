@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TasteHub — All Recipes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./assets/css/output.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+
+  <body class="min-h-full bg-[#FAFAF9] text-[#1C1917] dark:bg-[#1C1917] dark:text-[#FAFAF9]">
+    <div id="navbar-placeholder"></div>
+
+    <main class="pt-24">
+      <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex items-center justify-between gap-4 flex-wrap">
+          <div>
+            <h1 class="font-['Playfair_Display'] text-4xl font-bold">All Recipes</h1>
+            <div class="text-sm text-[#78716C] dark:text-[#A8A29E] mt-2">Home > Recipes</div>
+          </div>
+
+          <div class="flex items-center gap-2 glass-card rounded-2xl px-4 py-3 bg-white/10 border border-white/15">
+            <span class="text-lg">🔍</span>
+            <input
+              id="recipes-search"
+              type="text"
+              class="bg-transparent outline-none w-64 max-w-full text-sm"
+              placeholder="Search recipes..."
+            />
+          </div>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Sidebar -->
+          <aside class="lg:col-span-3">
+            <div class="glass-card rounded-3xl border border-white/15 bg-white/10 p-5">
+              <div class="font-semibold text-lg">Filters</div>
+
+              <div class="mt-6">
+                <div class="font-semibold text-sm">Categories</div>
+                <div class="mt-3 space-y-2">
+                  
+                  <label class="flex items-center gap-3 text-sm text-[#78716C] dark:text-[#A8A29E]">
+                    <input type="checkbox" class="accent-orange-500" value="Breakfast" /> Breakfast
+                  </label>
+                  <label class="flex items-center gap-3 text-sm text-[#78716C] dark:text-[#A8A29E]">
+                    <input type="checkbox" class="accent-orange-500" value="Lunch" /> Lunch
+                  </label>
+                  <label class="flex items-center gap-3 text-sm text-[#78716C] dark:text-[#A8A29E]">
+                    <input type="checkbox" class="accent-orange-500" value="Dinner" /> Dinner
+                  </label>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <div class="font-semibold text-sm">Difficulty</div>
+                <div class="mt-3 space-y-2">
+                  <label class="flex items-center gap-3 text-sm text-[#78716C] dark:text-[#A8A29E]">
+                    <input type="checkbox" class="accent-orange-500" value="Easy" /> Easy
+                  </label>
+                  <label class="flex items-center gap-3 text-sm text-[#78716C] dark:text-[#A8A29E]">
+                    <input type="checkbox" class="accent-orange-500" value="Medium" /> Medium
+                  </label>
+                  <label class="flex items-center gap-3 text-sm text-[#78716C] dark:text-[#A8A29E]">
+                    <input type="checkbox" class="accent-orange-500" value="Hard" /> Hard
+                  </label>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <div class="font-semibold text-sm">Cook Time</div>
+                <div class="mt-3">
+                  <input type="range" min="5" max="120" value="60" class="w-full accent-orange-500" />
+                  <div class="mt-2 text-xs text-[#78716C] dark:text-[#A8A29E]">5 min — 120 min</div>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <div class="font-semibold text-sm">Rating</div>
+                <div class="mt-3 space-y-2">
+                  <label class="flex items-center gap-3 text-sm text-[#78716C] dark:text-[#A8A29E]">
+                    <input type="checkbox" class="accent-orange-500" value="3" /> 3★ and above
+                  </label>
+                </div>
+              </div>
+
+              <button class="mt-7 w-full rounded-full border border-orange-500/30 bg-orange-500/10 py-2.5 font-semibold text-orange-600 hover:bg-orange-500/15">
+                Clear Filters
+              </button>
+            </div>
+          </aside>
+
+          <!-- Main -->
+          <section class="lg:col-span-9">
+            <div class="flex items-center justify-between gap-4 flex-wrap">
+              <div class="text-sm text-[#78716C] dark:text-[#A8A29E]">
+                Sort by:
+                <select class="ml-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm" aria-label="Sort">
+                  <option>Most Popular</option>
+                  <option>Newest</option>
+                  <option>Cook Time</option>
+                  <option>Rating</option>
+                </select>
+              </div>
+
+              <div class="flex gap-2 flex-wrap">
+                <button class="filter-pill active" data-filter="All">All</button>
+                <button class="filter-pill" data-filter="Dinner">Dinner</button>
+                <button class="filter-pill" data-filter="Desserts">Desserts</button>
+                <button class="filter-pill" data-filter="Lunch">Lunch</button>
+                <button class="filter-pill" data-filter="Healthy">Healthy</button>
+              </div>
+            </div>
+
+            <div id="recipes-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- Cards -->
+              <a class="recipe-card glass-card rounded-2xl overflow-hidden border border-white/15 bg-white/10" href="./recipe-detail.html?slug=carbonara" data-title="Spaghetti Carbonara" data-category="Dinner">
+                <div class="relative">
+                  <img src="./assets/images/recipes/carbonara.jpg" alt="Spaghetti Carbonara" class="h-44 w-full object-cover" />
+                  <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Dinner</span>
+                </div>
+                <div class="p-4">
+                  <div class="font-semibold">Spaghetti Carbonara</div>
+                  <div class="mt-1 text-sm text-[#78716C] dark:text-[#A8A29E]">Creamy, savory, and totally satisfying.</div>
+                  <div class="mt-3 text-sm text-[#78716C] dark:text-[#A8A29E]">⭐ 4.9 (120)</div>
+                </div>
+              </a>
+
+              <a class="recipe-card glass-card rounded-2xl overflow-hidden border border-white/15 bg-white/10" href="./recipe-detail.html?slug=adobo" data-title="Chicken Adobo" data-category="Dinner">
+                <div class="relative">
+                  <img src="./assets/images/recipes/adobo.jpg" alt="Chicken Adobo" class="h-44 w-full object-cover" />
+                  <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Dinner</span>
+                </div>
+                <div class="p-4">
+                  <div class="font-semibold">Chicken Adobo</div>
+                  <div class="mt-1 text-sm text-[#78716C] dark:text-[#A8A29E]">Tangy, garlicky, and comforting.</div>
+                  <div class="mt-3 text-sm text-[#78716C] dark:text-[#A8A29E]">⭐ 4.8 (98)</div>
+                </div>
+              </a>
+
+              <a class="recipe-card glass-card rounded-2xl overflow-hidden border border-white/15 bg-white/10" href="./recipe-detail.html?slug=tacos" data-title="Beef Tacos" data-category="Lunch">
+                <div class="relative">
+                  <img src="./assets/images/recipes/tacos.jpg" alt="Beef Tacos" class="h-44 w-full object-cover" />
+                  <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Lunch</span>
+                </div>
+                <div class="p-4">
+                  <div class="font-semibold">Beef Tacos</div>
+                  <div class="mt-1 text-sm text-[#78716C] dark:text-[#A8A29E]">Crispy shells with bold flavors.</div>
+                  <div class="mt-3 text-sm text-[#78716C] dark:text-[#A8A29E]">⭐ 4.7 (77)</div>
+                </div>
+              </a>
+
+              <a class="recipe-card glass-card rounded-2xl overflow-hidden border border-white/15 bg-white/10" href="./recipe-detail.html?slug=chocolate-cake" data-title="Chocolate Lava Cake" data-category="Desserts">
+                <div class="relative">
+                  <img src="./assets/images/recipes/chocolate-cake.jpg" alt="Chocolate Lava Cake" class="h-44 w-full object-cover" />
+                  <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Desserts</span>
+                </div>
+                <div class="p-4">
+                  <div class="font-semibold">Chocolate Lava Cake</div>
+                  <div class="mt-1 text-sm text-[#78716C] dark:text-[#A8A29E]">Molten center, rich cocoa aroma.</div>
+                  <div class="mt-3 text-sm text-[#78716C] dark:text-[#A8A29E]">⭐ 4.9 (150)</div>
+                </div>
+              </a>
+
+              <a class="recipe-card glass-card rounded-2xl overflow-hidden border border-white/15 bg-white/10" href="./recipe-detail.html?slug=adobo-2" data-title="Healthy Bowl" data-category="Healthy">
+                <div class="relative">
+                  <img src="./assets/images/recipes/adobo.jpg" alt="Healthy Bowl" class="h-44 w-full object-cover" />
+                  <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Healthy</span>
+                </div>
+                <div class="p-4">
+                  <div class="font-semibold">Healthy Bowl</div>
+                  <div class="mt-1 text-sm text-[#78716C] dark:text-[#A8A29E]">Fresh, colorful, and energizing.</div>
+                  <div class="mt-3 text-sm text-[#78716C] dark:text-[#A8A29E]">⭐ 4.6 (64)</div>
+                </div>
+              </a>
+
+              <a class="recipe-card glass-card rounded-2xl overflow-hidden border border-white/15 bg-white/10" href="./recipe-detail.html?slug=tacos-2" data-title="Snack Tacos" data-category="Lunch">
+                <div class="relative">
+                  <img src="./assets/images/recipes/tacos.jpg" alt="Snack Tacos" class="h-44 w-full object-cover" />
+                  <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Lunch</span>
+                </div>
+                <div class="p-4">
+                  <div class="font-semibold">Snack Tacos</div>
+                  <div class="mt-1 text-sm text-[#78716C] dark:text-[#A8A29E]">Quick bite, big flavor.</div>
+                  <div class="mt-3 text-sm text-[#78716C] dark:text-[#A8A29E]">⭐ 4.5 (51)</div>
+                </div>
+              </a>
+            </div>
+
+            <div class="mt-8 flex items-center justify-center gap-2">
+              <button class="rounded-full border border-white/15 bg-white/10 px-4 py-2">Previous</button>
+              <button class="rounded-full bg-orange-500 px-4 py-2 text-white font-semibold">1</button>
+              <button class="rounded-full border border-white/15 bg-white/10 px-4 py-2">2</button>
+              <button class="rounded-full border border-white/15 bg-white/10 px-4 py-2">3</button>
+              <button class="rounded-full border border-white/15 bg-white/10 px-4 py-2">Next</button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div data-include="components/footer.html"></div>
+
+    <script>
+      (async () => {
+        const includeEls = document.querySelectorAll('[data-include]');
+        for (const el of includeEls) {
+          const path = el.getAttribute('data-include');
+          try {
+            const res = await fetch(path);
+            el.innerHTML = await res.text();
+          } catch (e) {}
+        }
+      })();
+
+      // Add baseline pill styles
+      document.querySelectorAll('.filter-pill').forEach((b) => {
+        b.classList.add('rounded-full','border','border-white/15','bg-white/10','px-4','py-2','text-sm','text-[#78716C]','dark:text-[#A8A29E]','transition-all','duration-300','hover:border-orange-500','hover:text-orange-500');
+      });
+      document.querySelectorAll('.filter-pill.active').forEach((b) => {
+        b.classList.add('bg-orange-500','border-orange-500/30','text-white');
+        b.classList.remove('text-[#78716C]','dark:text-[#A8A29E]');
+      });
+    </script>
+
+    <script src="./assets/js/main.js" defer></script>
+    <script src="./assets/js/search.js" defer></script>
+    <script src="./assets/js/filter.js" defer></script>
+  </body>
+</html>
+

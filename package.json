@@ -1,0 +1,25 @@
+{
+  "name": "tastehub",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "node -e \"const fs=require('fs');const postcss=require('postcss');const tailwind=require('@tailwindcss/postcss');const autoprefixer=require('autoprefixer');const inputPath='assets/css/style.css';const outPath='assets/css/output.css';const input=fs.readFileSync(inputPath,'utf8');postcss([tailwind({config:'./tailwind.config.js'}), autoprefixer]).process(input,{from:inputPath}).then(r=>fs.writeFileSync(outPath,r.css));\"",
+    "watch:css": "node -e \"const fs=require('fs');const postcss=require('postcss');const tailwind=require('@tailwindcss/postcss');const autoprefixer=require('autoprefixer');const inputPath='assets/css/style.css';const outPath='assets/css/output.css';function build(){const input=fs.readFileSync(inputPath,'utf8');return postcss([tailwind({config:'./tailwind.config.js'}), autoprefixer]).process(input,{from:inputPath}).then(r=>fs.writeFileSync(outPath,r.css));}build();fs.watchFile(inputPath,{interval:300},()=>build());\"",
+    "build": "npm run build:css",
+    "watch": "npm run watch:css",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "autoprefixer": "^10.5.0",
+    "tailwindcss": "^4.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.1",
+    "playwright": "^1.61.0",
+    "postcss": "^8.5.15"
+  }
+}
